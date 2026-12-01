@@ -66,10 +66,13 @@ Como plugins instalados pelo Marketplace ficam armazenados localmente em `~/.gem
    agy plugin install gemini-api@antigravity-plugins-official
    agy plugin install google-antigravity-sdk@antigravity-plugins-official
    ```
-3. Valide ao final com `agy plugin list --json` que todos os **15 plugins** estao presentes e habilitados (`"enabled": true`).
+3. Valide ao final com `agy plugin list --json` que todos os **15 plugins** estao presentes e habilitados (`"enabled": true`). *(Se algum falhar por cache ainda nao inicializado no PC novo, abra `/plugin` uma vez para sincronizar o catalogo ou verifique a rede e tente novamente.)*
 4. **Plugins opcionais adicionais (oferecer somente se o usuario pedir):**
    - `keenable@antigravity-plugins-partners` (alternativa ao `parallel` para busca web keyless)
-5. **Autenticacao OAuth:** informe o usuario no final que ele deve abrir **`/plugin`** no `agy` para fazer **Sign in** nos plugins que exigem conta (`gmail`, `gcalendar`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `canva`, `postman`, `context7`, `gemini-api`, e `parallel` caso solicite — nos plugins Google, pode autenticar com uma conta diferente da usada no `agy`).
+5. **Autenticacao OAuth (somente nos que exigem conta):**
+   - **Login necessario via `/plugin`:** `gmail`, `gcalendar`, `gdrive`, `gdocs`, `gsheets`, `gslides` (contas Google — podendo autenticar com outro email diferente do `agy`) e `canva`.
+   - **Opcional no `/plugin`:** `postman` (para recursos ligados a sua conta Postman) e `context7` (funciona gratis sem conta para uso basico, ou com conta/chave para maior limite).
+   - **Nao exigem login no `/plugin`:** `parallel` (gratuito sem conta), `gemini-api` (MCP de docs publico; apenas chamadas diretas da Gemini API usam `GEMINI_API_KEY`), `scientific-literature`, `chrome-devtools-plugin`, `modern-web-guidance-plugin` e `google-antigravity-sdk`.
 
 ---
 
@@ -79,6 +82,7 @@ Como plugins instalados pelo Marketplace ficam armazenados localmente em `~/.gem
 2. **Checagem passiva de ambiente para o `jarvis` (especialmente no Ubuntu 26.04):**
    - **Obsidian Vault:** procure um vault Obsidian existente na maquina (diretorio contendo `.obsidian/`, como `~/Projetos/Caderno_2026-202x` ou pastas em `~/Documentos` / `~/Projetos`). Apenas informe o caminho detectado no resumo final (ou pergunte onde fica o vault caso nao encontre).
    - **Obsidian CLI:** verifique se o comando `obsidian` esta disponivel (`command -v obsidian` no Linux / `Get-Command obsidian` no Windows), sem instalar nada sem autorizacao.
+   - **Runtimes auxiliares (`uv` e `node`):** verifique passivamente se `uv` (usado por scripts do `scientific-literature`) e `node` (usado por sidecars do `scientific-literature` e pelo `chrome-devtools-plugin`) estao no `PATH`.
    - **GitHub (`gh` / MCP):** verifique se `gh` esta instalado e autenticado (`gh auth status`), ou se ha MCP do GitHub em `~/.gemini/config/mcp_config.json` (ex.: `https://api.githubcopilot.com/mcp/`).
    - **Google Tasks e Contatos (`gws` CLI):** verifique se o `@googleworkspace/cli` (`gws`) esta instalado e autenticado (`gws auth whoami`). Se faltar, informe os passos para instalar (`npm install -g @googleworkspace/cli` + `gws auth setup` / `gws auth login`).
    - **Integracoes sem plugin no Marketplace (orientar somente se faltarem):**
