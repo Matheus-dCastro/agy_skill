@@ -7,20 +7,26 @@ Repositorio pessoal de skills sincronizadas para o **Antigravity** (`agy` CLI e 
 ```text
 agy_skill/
 ├── README.md
-├── rule.md                  # Regras de instalacao automatica para agentes em PCs novos
+├── rule.md                  # Regras de instalacao automatica (skills + 15 plugins) em PCs novos
 └── skills/
     ├── agentes/SKILL.md     # Tabela atualizada de modelos Google e niveis de raciocinio
-    ├── jarvis/SKILL.md      # Secretario pessoal (Obsidian-first + Suite Google completa + Ubuntu 26.04)
-    └── orientador/SKILL.md  # Analise de projeto, plano detalhado em .md e mentoria sem gerar codigo
+    ├── jarvis/SKILL.md      # Secretario pessoal + Roteador central (`jarvis:<comando>`)
+    └── orientador/SKILL.md  # Analise de projeto, revisao e plano detalhado em .md sem codigo
 ```
 
 ## Skills Disponiveis
 
 | Skill | Gatilhos | Descricao |
 | :--- | :--- | :--- |
-| **`orientador`** | `orientador`, `orientacao`, `/orientador` | Analisa o codigo completo do projeto, guia passo a passo nas tasks e gera um plano detalhado em `.md`, sem implementar nem mostrar codigo (salvo pedido explicito). |
-| **`agentes`** | `agentes`, `listar agentes`, `tabela de modelos`, `/agentes` | Exibe a tabela de referencia atualizada dos modelos Google no Antigravity CLI (`agy`) e no Gemini Web/App com niveis de raciocinio (`low`, `medium`, `high`, `xhigh`). |
-| **`jarvis`** | `Jarvis`, `/jarvis` | Secretario pessoal integrado a **Suite Google completa** (Workspace: Agenda, Tasks, Keep, Gmail, Drive, Docs, Sheets, Slides; Contatos; Google Fotos; Servicos de busca; YouTube; YouTube Music; Gemini Notebook; Verify AI) alem de Canva e GitHub, adaptado ao **Ubuntu 26.04** e priorizando o **Obsidian** para notas (sempre perguntando a pasta do vault). |
+| **`jarvis`** | `Jarvis`, `/jarvis`, `jarvis:<comando>` | Secretario pessoal (Obsidian-first + Suite Google + Pesquisa + Canva + GitHub) e **roteador unificado** (`jarvis:ajuda`, `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug`, `jarvis:api`, `jarvis:modelos`, `jarvis:hoje`, `jarvis:nota`, `jarvis:artigos`, etc.). |
+| **`orientador`** | `orientador`, `orientacao`, `/orientador`, `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug` | Analisa o codigo completo do projeto, consulta docs via `context7`/`gemini-api`/`modern-web-guidance`, faz revisao/debug guiado e gera plano detalhado em `.md` sem implementar nem mostrar codigo (salvo pedido explicito). |
+| **`agentes`** | `agentes`, `listar agentes`, `tabela de modelos`, `/agentes`, `jarvis:modelos` | Exibe a tabela de referencia atualizada dos modelos Google no Antigravity CLI (`agy`) e no Gemini Web/App com niveis de raciocinio (`low`, `medium`, `high`, `xhigh`). |
+
+## Atalhos Rapidos do Roteador (`jarvis:<comando>`)
+
+- **Engenharia:** `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug`, `jarvis:api`, `jarvis:modelos`, `jarvis:git`
+- **Produtividade e Pesquisa:** `jarvis:hoje`, `jarvis:agenda`, `jarvis:email`, `jarvis:drive`, `jarvis:nota`, `jarvis:tasks`, `jarvis:pesquisa`, `jarvis:artigos`, `jarvis:design`, `jarvis:midia`
+- **Menu:** `jarvis:ajuda`
 
 ## Como Implementar em um Novo PC
 
@@ -32,8 +38,8 @@ agy_skill/
    ```text
    implemente as skills seguindo as regras q tem no arquivo rule.md
    ```
-3. O agente ira registrar `<repo>/skills` em `~/.gemini/config/skills.json`, limpar eventuais duplicatas locais, instalar automaticamente os plugins padrao (`gmail`, `gcalendar`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `scientific-literature`, `canva`, `parallel`) e validar o ambiente (Obsidian vault, `obsidian` CLI, `gh`, `gws` e MCPs no Ubuntu 26.04).
-4. Por fim, digite `/plugin` no Antigravity CLI para concluir o login OAuth nos plugins instalados que exigem conta (voce pode escolher a conta Google que desejar).
+3. O agente ira registrar `<repo>/skills` em `~/.gemini/config/skills.json`, limpar duplicatas locais, instalar automaticamente os **15 plugins** padrao (`gmail`, `gcalendar`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `scientific-literature`, `canva`, `parallel`, `context7`, `postman`, `chrome-devtools-plugin`, `modern-web-guidance-plugin`, `gemini-api`, `google-antigravity-sdk`) e validar o ambiente (Obsidian vault, `obsidian` CLI, `gh`, `gws` e MCPs no Ubuntu 26.04).
+4. Por fim, digite `/plugin` no Antigravity CLI para concluir o login OAuth nos plugins que exigem conta (voce pode escolher a conta Google que desejar).
 
 ## Como Atualizar as Skills
 

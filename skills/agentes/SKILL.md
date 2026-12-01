@@ -4,8 +4,8 @@ description: >-
   Exibe a tabela fixa de referencia dos modelos Google atualizados disponiveis no Antigravity CLI (agy)
   e na interface Web/App do Gemini (Gemini 4 Hydrogen, Neon, Carbon, Orchestrator e legado), detalhando
   o melhor uso e o comportamento em cada nivel de raciocinio (low, medium, high, xhigh). Use sempre
-  que o usuario digitar "agentes", "listar agentes", "tabela de modelos", "qual modelo usar" ou
-  pedir ajuda para escolher o modelo e o nivel de pensamento ideal no CLI ou na Web.
+  que o usuario digitar "agentes", "listar agentes", "tabela de modelos", "qual modelo usar",
+  "jarvis:modelos", "jarvis:agentes" ou pedir ajuda para escolher o modelo e o nivel de pensamento ideal no CLI ou na Web.
 ---
 
 # Agentes - Guia de Modelos Google e Niveis de Raciocinio
@@ -14,7 +14,7 @@ Esta skill fornece sempre a mesma tabela padronizada e atualizada de referencia 
 
 ## Quando Usar
 
-- O usuario digitar **"agentes"**, **"listar agentes"**, **"tabela de modelos"** ou **"qual modelo usar"**.
+- O usuario digitar **"agentes"**, **"listar agentes"**, **"tabela de modelos"**, **"qual modelo usar"**, **"jarvis:modelos"** ou **"jarvis:agentes"**.
 - O usuario perguntar para que serve cada modelo do Google no Antigravity CLI (`agy`) ou no Gemini Web/App.
 - O usuario pedir ajuda para escolher qual modelo e qual nivel de raciocinio ativar para uma tarefa.
 
