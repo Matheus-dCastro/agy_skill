@@ -32,7 +32,8 @@ agy_skill/
    ```text
    implemente as skills seguindo as regras q tem no arquivo rule.md
    ```
-3. O agente ira registrar `<repo>/skills` em `~/.gemini/config/skills.json`, limpar eventuais duplicatas locais e validar o ambiente (Obsidian vault, `obsidian` CLI, `gh`, `gws` e MCPs da Suite Google no Ubuntu 26.04).
+3. O agente ira registrar `<repo>/skills` em `~/.gemini/config/skills.json`, limpar eventuais duplicatas locais, instalar automaticamente os plugins oficiais (`gmail`, `gcalendar`, `gdrive`, `gdocs`) e validar o ambiente (Obsidian vault, `obsidian` CLI, `gh`, `gws` e MCPs no Ubuntu 26.04).
+4. Por fim, digite `/plugin` no Antigravity CLI para concluir o login OAuth nos plugins instalados (voce pode escolher a conta Google que desejar).
 
 ## Como Atualizar as Skills
 
