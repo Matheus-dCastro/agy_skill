@@ -37,7 +37,7 @@ Quando o usuario pedir: **"implemente as skills seguindo as regras q tem no arqu
 
 ---
 
-## 4. Instalacao Automatica dos Plugins Oficiais (Suite Google)
+## 4. Instalacao Automatica dos Plugins (Suite Google, Produtividade e Pesquisa)
 
 Como plugins instalados pelo Marketplace ficam armazenados localmente em `~/.gemini/config/plugins/` (nao sincronizam via `skills.json`), instale-os automaticamente no PC novo:
 
@@ -45,19 +45,27 @@ Como plugins instalados pelo Marketplace ficam armazenados localmente em `~/.gem
    ```bash
    agy plugin list --json
    ```
-2. Para cada plugin oficial abaixo que ainda **nao** estiver instalado, execute a instalacao de forma idempotente:
+2. Para cada plugin abaixo que ainda **nao** estiver instalado, execute a instalacao de forma idempotente:
    ```bash
    agy plugin install gmail@antigravity-plugins-official
    agy plugin install gcalendar@antigravity-plugins-official
    agy plugin install gdrive@antigravity-plugins-official
    agy plugin install gdocs@antigravity-plugins-official
+   agy plugin install gsheets@antigravity-plugins-official
+   agy plugin install gslides@antigravity-plugins-official
+   agy plugin install scientific-literature@antigravity-plugins-official
+   agy plugin install canva@antigravity-plugins-partners
+   agy plugin install parallel@antigravity-plugins-partners
    ```
 3. Valide ao final com `agy plugin list --json` que todos estao presentes e habilitados (`"enabled": true`).
-4. **Plugins opcionais do Marketplace (oferecer ao usuario, nao instalar sem necessidade):**
-   - `gsheets@antigravity-plugins-official` (Google Sheets)
-   - `gslides@antigravity-plugins-official` (Google Slides)
-   - `canva@antigravity-plugins-partners` (Canva)
-5. **Autenticacao OAuth:** informe o usuario no final que ele deve abrir **`/plugin`** no `agy` para fazer **Sign in** nos plugins instalados (podendo autenticar com uma conta Google diferente da conta usada no `agy`).
+4. **Plugins opcionais para desenvolvimento (oferecer ao usuario, nao instalar sem pedido):**
+   - `context7@antigravity-plugins-partners` (documentacao atualizada por versao)
+   - `postman@antigravity-plugins-partners` (ciclo completo de APIs)
+   - `chrome-devtools-plugin@antigravity-plugins-official` (automacao e debug no Chrome)
+   - `modern-web-guidance-plugin@antigravity-plugins-official` (boas praticas web)
+   - `gemini-api@antigravity-plugins-official` e `google-antigravity-sdk@antigravity-plugins-official`
+   - `keenable@antigravity-plugins-partners` (alternativa ao `parallel` para busca web keyless)
+5. **Autenticacao OAuth:** informe o usuario no final que ele deve abrir **`/plugin`** no `agy` para fazer **Sign in** nos plugins que exigem conta (`gmail`, `gcalendar`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `canva`, e `parallel` caso solicite — nos plugins Google, pode autenticar com uma conta diferente da usada no `agy`).
 
 ---
 
@@ -85,6 +93,6 @@ Antes de concluir, verifique e informe ao usuario:
 1. O caminho de `~/.gemini/config/skills.json` criado/atualizado e a entrada apontando para `<repo_root>/skills`.
 2. A lista de todas as skills descobertas em `<repo_root>/skills/*/SKILL.md`, confirmando que cada `SKILL.md` possui frontmatter YAML valido com `name` e `description`.
 3. Eventuais duplicatas locais removidas ou preservadas.
-4. A confirmacao dos plugins instalados (`gmail`, `gcalendar`, `gdrive`, `gdocs`) via `agy plugin list --json` e o lembrete para rodar `/plugin` e concluir o Sign in OAuth.
+4. A confirmacao dos 9 plugins instalados (`gmail`, `gcalendar`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `scientific-literature`, `canva`, `parallel`) via `agy plugin list --json` e o lembrete para rodar `/plugin` e concluir o Sign in OAuth onde aplicavel.
 5. O diagnostico do ambiente atual (SO detectado, vault Obsidian encontrado, status de `obsidian` CLI, `gh`, `gws` e MCPs).
 6. A instrucao final de que futuras atualizacoes das skills exigem apenas `git pull` dentro de `agy_skill`.
