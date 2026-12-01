@@ -37,15 +37,20 @@ Quando o usuario pedir: **"implemente as skills seguindo as regras q tem no arqu
 
 ---
 
-## 4. Portabilidade e Adaptacao por Sistema Operacional (Ubuntu 26.04 e Windows)
+## 4. Portabilidade, Suite Google e Adaptacao para Ubuntu 26.04 / Windows
 
 1. **Zero caminhos fixos de usuario:** nunca grave caminhos especificos de outro usuario ou maquina (ex.: `/home/outro/...` ou `C:\Users\outro\...`) nas configuracoes ou dentro das skills.
-2. **Checagem especifica para a skill `jarvis` (especialmente no Ubuntu 26.04):**
+2. **Checagem de ambiente para a skill `jarvis` (especialmente no Ubuntu 26.04):**
    - **Obsidian Vault:** procure um vault Obsidian existente na maquina (diretorio contendo `.obsidian/`, como `~/Projetos/Caderno_2026-202x` ou pastas em `~/Documentos` / `~/Projetos`). Apenas informe o caminho detectado no resumo final (ou pergunte ao usuario onde fica o vault caso nao encontre nenhum).
    - **Obsidian CLI:** verifique de forma passiva se o comando `obsidian` responde no terminal (`command -v obsidian` no Linux / `Get-Command obsidian` no Windows), sem instalar nada sem autorizacao.
    - **GitHub CLI (`gh`):** verifique `gh auth status` para confirmar acesso a repositorios no ambiente atual.
-   - **Servidores MCP (`~/.gemini/config/mcp_config.json` / `agy mcp list`):** apenas inspecione quais integracoes externas (Google Workspace, YouTube, GitHub, Canva, etc.) ja estao conectadas no PC atual e liste no relatorio final o que eventualmente ainda precise ser autenticado pelo usuario.
-3. **Regra de seguranca:** nunca modifique tokens, credenciais, arquivos `.env` ou segredos dentro de `mcp_config.json` por conta propria.
+   - **Suite Google no CLI (MCP / Plugins / `gws`):**
+     - Inspecione (somente leitura) `agy mcp list`, `agy plugin list`, `~/.gemini/config/mcp_config.json` e se o Google Workspace CLI oficial (`gws` / `@googleworkspace/cli`) esta instalado e autenticado.
+     - Se a Suite Google ainda nao estiver conectada no CLI daquela maquina, liste no relatorio final as opcoes prontas para o usuario conectar quando quiser (sem alterar credenciais por conta propria):
+       - Plugins do Antigravity via `/plugin` ou `agy plugin install` (ex.: Google Workspace, Canva, GitHub);
+       - Servidores MCP oficiais do Google Workspace (`https://gmailmcp.googleapis.com/mcp/v1`, `https://drivemcp.googleapis.com/mcp/v1`, `https://docsmcp.googleapis.com/mcp/v1`, `https://sheetsmcp.googleapis.com/mcp/v1`, `https://slidesmcp.googleapis.com/mcp/v1`, `https://calendarmcp.googleapis.com/mcp/v1`, `https://chatmcp.googleapis.com/mcp/v1`, `https://workspacemcp.googleapis.com/mcp/v1`) via `agy mcp add`;
+       - Ou instalacao/autenticacao do `@googleworkspace/cli` (`gws`) para acesso direto pelo terminal no Ubuntu 26.04.
+3. **Regra de seguranca:** nunca modifique tokens, credenciais, arquivos `.env` ou segredos dentro de `mcp_config.json` sem pedido explicito do usuario.
 
 ---
 
@@ -56,5 +61,5 @@ Antes de concluir, verifique e informe ao usuario:
 1. O caminho de `~/.gemini/config/skills.json` criado/atualizado e a entrada apontando para `<repo_root>/skills`.
 2. A lista de todas as skills descobertas em `<repo_root>/skills/*/SKILL.md`, confirmando que cada `SKILL.md` possui frontmatter YAML valido com `name` e `description`.
 3. Eventuais duplicatas locais removidas ou preservadas.
-4. O diagnostico do ambiente atual (SO detectado, vault Obsidian encontrado, status do `obsidian` CLI, `gh` CLI e MCPs disponiveis para o `jarvis`).
+4. O diagnostico do ambiente atual (SO detectado, vault Obsidian encontrado, status do `obsidian` CLI, `gh` CLI, `gws` CLI, plugins e MCPs da Suite Google disponiveis para o `jarvis`).
 5. A instrucao final de que, a partir de agora, basta executar `git pull` dentro de `agy_skill` para manter as skills atualizadas nesse computador.

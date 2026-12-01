@@ -10,7 +10,7 @@ agy_skill/
 ├── rule.md                  # Regras de instalacao automatica para agentes em PCs novos
 └── skills/
     ├── agentes/SKILL.md     # Tabela atualizada de modelos Google e niveis de raciocinio
-    ├── jarvis/SKILL.md      # Secretario pessoal (Obsidian-first + Google Workspace + Ubuntu 26.04)
+    ├── jarvis/SKILL.md      # Secretario pessoal (Obsidian-first + Suite Google completa + Ubuntu 26.04)
     └── orientador/SKILL.md  # Analise de projeto, plano detalhado em .md e mentoria sem gerar codigo
 ```
 
@@ -20,7 +20,7 @@ agy_skill/
 | :--- | :--- | :--- |
 | **`orientador`** | `orientador`, `orientacao`, `/orientador` | Analisa o codigo completo do projeto, guia passo a passo nas tasks e gera um plano detalhado em `.md`, sem implementar nem mostrar codigo (salvo pedido explicito). |
 | **`agentes`** | `agentes`, `listar agentes`, `tabela de modelos`, `/agentes` | Exibe a tabela de referencia atualizada dos modelos Google no Antigravity CLI (`agy`) e no Gemini Web/App com niveis de raciocinio (`low`, `medium`, `high`, `xhigh`). |
-| **`jarvis`** | `Jarvis`, `/jarvis` | Secretario pessoal adaptado ao Ubuntu 26.04 e CLI, priorizando **Obsidian** para todas as notas (sempre perguntando em qual pasta criar) e integrando Google Workspace, GitHub, YouTube, Canva, Gemini Notebook e Verify AI. |
+| **`jarvis`** | `Jarvis`, `/jarvis` | Secretario pessoal integrado a **Suite Google completa** (Workspace: Agenda, Tasks, Keep, Gmail, Drive, Docs, Sheets, Slides; Contatos; Google Fotos; Servicos de busca; YouTube; YouTube Music; Gemini Notebook; Verify AI) alem de Canva e GitHub, adaptado ao **Ubuntu 26.04** e priorizando o **Obsidian** para notas (sempre perguntando a pasta do vault). |
 
 ## Como Implementar em um Novo PC
 
@@ -32,7 +32,7 @@ agy_skill/
    ```text
    implemente as skills seguindo as regras q tem no arquivo rule.md
    ```
-3. O agente ira registrar `<repo>/skills` em `~/.gemini/config/skills.json`, limpar eventuais duplicatas locais e validar o ambiente (incluindo vault do Obsidian e integracoes no Ubuntu 26.04).
+3. O agente ira registrar `<repo>/skills` em `~/.gemini/config/skills.json`, limpar eventuais duplicatas locais e validar o ambiente (Obsidian vault, `obsidian` CLI, `gh`, `gws` e MCPs da Suite Google no Ubuntu 26.04).
 
 ## Como Atualizar as Skills
 
