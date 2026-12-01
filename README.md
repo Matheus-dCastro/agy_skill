@@ -1,1 +1,43 @@
 # agy_skill
+
+Repositorio pessoal de skills sincronizadas para o **Antigravity** (`agy` CLI e Antigravity App), preparado para funcionar de forma padronizada entre **Ubuntu 26.04** e **Windows**.
+
+## Estrutura do Repositorio
+
+```text
+agy_skill/
+├── README.md
+├── rule.md                  # Regras de instalacao automatica para agentes em PCs novos
+└── skills/
+    ├── agentes/SKILL.md     # Tabela atualizada de modelos Google e niveis de raciocinio
+    ├── jarvis/SKILL.md      # Secretario pessoal (Obsidian-first + Google Workspace + Ubuntu 26.04)
+    └── orientador/SKILL.md  # Analise de projeto, plano detalhado em .md e mentoria sem gerar codigo
+```
+
+## Skills Disponiveis
+
+| Skill | Gatilhos | Descricao |
+| :--- | :--- | :--- |
+| **`orientador`** | `orientador`, `orientacao`, `/orientador` | Analisa o codigo completo do projeto, guia passo a passo nas tasks e gera um plano detalhado em `.md`, sem implementar nem mostrar codigo (salvo pedido explicito). |
+| **`agentes`** | `agentes`, `listar agentes`, `tabela de modelos`, `/agentes` | Exibe a tabela de referencia atualizada dos modelos Google no Antigravity CLI (`agy`) e no Gemini Web/App com niveis de raciocinio (`low`, `medium`, `high`, `xhigh`). |
+| **`jarvis`** | `Jarvis`, `/jarvis` | Secretario pessoal adaptado ao Ubuntu 26.04 e CLI, priorizando **Obsidian** para todas as notas (sempre perguntando em qual pasta criar) e integrando Google Workspace, GitHub, YouTube, Canva, Gemini Notebook e Verify AI. |
+
+## Como Implementar em um Novo PC
+
+1. Clone este repositorio em uma pasta fixa (exemplo recomendado: `~/Projetos/agy_skill`):
+   ```bash
+   git clone https://github.com/Matheus-dCastro/agy_skill.git ~/Projetos/agy_skill
+   ```
+2. Abra o Antigravity dentro do repositorio clonado (ou aponte para ele) e envie o comando:
+   ```text
+   implemente as skills seguindo as regras q tem no arquivo rule.md
+   ```
+3. O agente ira registrar `<repo>/skills` em `~/.gemini/config/skills.json`, limpar eventuais duplicatas locais e validar o ambiente (incluindo vault do Obsidian e integracoes no Ubuntu 26.04).
+
+## Como Atualizar as Skills
+
+Como o `~/.gemini/config/skills.json` aponta diretamente para a pasta `skills/` deste repositorio, basta atualizar com Git em qualquer PC:
+
+```bash
+git pull
+```
