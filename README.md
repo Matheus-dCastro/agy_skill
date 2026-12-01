@@ -18,7 +18,7 @@ agy_skill/
 
 | Skill | Gatilhos | Descricao |
 | :--- | :--- | :--- |
-| **`jarvis`** | `Jarvis`, `/jarvis`, `jarvis:<comando>` | Secretario pessoal (Obsidian-first + Suite Google + Pesquisa + Canva + GitHub) e **roteador unificado** (`jarvis:ajuda`, `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug`, `jarvis:api`, `jarvis:modelos`, `jarvis:hoje`, `jarvis:nota`, `jarvis:artigos`, etc.). |
+| **`jarvis`** | `Jarvis`, `/jarvis`, `jarvis:<comando>` | Secretario pessoal (Obsidian-first + Suite Google + Pesquisa + Canva + GitHub) e **roteador unificado** (`jarvis:menu`, `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug`, `jarvis:api`, `jarvis:modelos`, `jarvis:hoje`, `jarvis:nota`, `jarvis:artigos`, etc.). |
 | **`orientador`** | `orientador`, `orientacao`, `/orientador`, `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug` | Analisa o codigo completo do projeto, consulta docs via `context7`/`gemini-api`/`modern-web-guidance`, faz revisao/debug guiado e gera plano detalhado em `.md` sem implementar nem mostrar codigo (salvo pedido explicito). |
 | **`agentes`** | `agentes`, `listar agentes`, `tabela de modelos`, `/agentes`, `jarvis:modelos` | Exibe a tabela de referencia atualizada dos modelos Google no Antigravity CLI (`agy`) e no Gemini Web/App com niveis de raciocinio (`low`, `medium`, `high`, `xhigh`). |
 
@@ -26,7 +26,7 @@ agy_skill/
 
 - **Engenharia:** `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug`, `jarvis:api`, `jarvis:modelos`, `jarvis:git`
 - **Produtividade e Pesquisa:** `jarvis:hoje`, `jarvis:agenda`, `jarvis:email`, `jarvis:drive`, `jarvis:nota`, `jarvis:tasks`, `jarvis:pesquisa`, `jarvis:artigos`, `jarvis:design`, `jarvis:midia`
-- **Menu:** `jarvis:ajuda`
+- **Menu:** `jarvis:menu`
 
 ## Como Implementar em um Novo PC
 

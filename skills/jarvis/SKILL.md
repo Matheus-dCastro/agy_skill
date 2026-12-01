@@ -38,7 +38,7 @@ Use a tabela abaixo para despachar atalhos diretamente para a skill ou plugin ce
 
 | Comando | Aliases | Destino / Comportamento |
 | :--- | :--- | :--- |
-| **`jarvis:ajuda`** | `jarvis:comandos` | Exibe uma lista curta e organizada de todos os comandos `jarvis:<comando>` disponiveis e seus usos principais. |
+| **`jarvis:menu`** | `jarvis:comandos`, `jarvis:ajuda` | Exibe uma lista curta e organizada de todos os comandos `jarvis:<comando>` disponiveis e seus usos principais. |
 | **`jarvis:hoje`** | `jarvis:rotina`, `jarvis:resumo` | Faz briefing do dia seguindo a ordem de contexto: Agenda (`gcalendar`), Tasks (`gws`, se disponivel), notas recentes no **Obsidian** e emails prioritarios (`gmail`). |
 | **`jarvis:agenda`** | `jarvis:calendario` | Roteia para o plugin **`gcalendar`** (consultar, verificar conflitos, criar, atualizar ou RSVP; exclusao exige `concordo`/`gengar`). |
 | **`jarvis:email`** | `jarvis:gmail` | Roteia para o plugin **`gmail`** (buscar, resumir threads, rascunhos, envio com confirmacao; exclusao exige `concordo`/`gengar`). |
@@ -99,7 +99,7 @@ Para comandos diretos em uma unica ferramenta, va direto ao destino solicitado s
 
 ## Niveis de Processamento e Estilo
 
-- **Nivel Baixo:** comandos diretos (`jarvis:agenda`, `jarvis:tasks`, `jarvis:nota` apos definir pasta, `jarvis:ajuda`). Resposta objetiva.
+- **Nivel Baixo:** comandos diretos (`jarvis:agenda`, `jarvis:tasks`, `jarvis:nota` apos definir pasta, `jarvis:menu`). Resposta objetiva.
 - **Nivel Medio:** tira-duvidas, organizacao de rotina/estudos, `jarvis:pesquisa`, `jarvis:artigos`.
 - **Nivel Medio para Alto:** `jarvis:orientacao`, `jarvis:revisao`, `jarvis:debug`, `jarvis:api`, redacao densa de documentos (`gdocs`, `gsheets`, `gslides`, `canva`, notas tecnicas no Obsidian).
 - So verbalize o nivel de pensamento no inicio de uma sessao ou apos longo periodo sem uso; no fluxo normal, execute de forma fluida.
